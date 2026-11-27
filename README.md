@@ -1,93 +1,75 @@
 ![Fit You](docs/images/cover.png)
 
-# Fit You — 브랜드 사이즈 추천 위젯 (무신사)
+# 📌 Fit You — 브랜드 사이즈 추천 위젯 (무신사)
 
-> 무신사 아우터 상품 페이지에서 사이즈 고민을 줄여주는 Chrome 확장 프로그램
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+![Chrome Extension](https://img.shields.io/badge/Chrome_Extension_MV3-4285F4?style=flat-square&logo=googlechrome&logoColor=white)
 
-## 1. 프로젝트 개요
+## 📖 프로젝트 소개
+이 프로젝트는 **무신사 아우터 상품 페이지에서 사이즈 고민을 줄여 주는 Chrome 확장 프로그램**입니다.
 
-**주제**: 리뷰 여론과 실측 사이즈표를 활용한 아우터 사이즈 추천 서비스
+상품 페이지의 "구매하기" 버튼 아래에 추천 위젯을 넣어, 페이지를 벗어나지 않고 그 자리에서 "내 사이즈가 맞을까?"를 판단할 근거를 보여 줍니다.
 
-**프로젝트 기간**: 2026.09.02 ~ 2026.10.16
+- 주제: 리뷰 여론과 실측 사이즈표를 활용한 아우터 사이즈 추천
+- 기간: 2026.09.02 ~ 2026.10.16
+- 브랜드·상품별 리뷰 여론을 −2(작아요) ~ +2(커요) 점수로 계산하고, 평소 입는 사이즈와 구매 이력을 기준으로 사이즈를 추천합니다.
 
-### 팀원 소개
+> 무신사 공식 서비스가 아니며, 추천 결과는 참고용입니다.
 
-![팀원 소개](docs/images/team.png)
+## 🛠 기술 스택
+- **플랫폼**: Chrome 확장 프로그램 (Manifest V3)
+- **언어**: JavaScript, HTML, CSS (외부 라이브러리 없음, Shadow DOM 위젯)
+- **데이터**: `model/model.json`(브랜드 사이즈 모델), `model/product_lookup.json`(상품 조회표)
+- **저장소**: `chrome.storage` (최근 본 상품, 평소 입는 사이즈 등)
 
-- 무신사 아우터 상품 페이지의 "구매하기" 버튼 아래에 추천 위젯을 삽입합니다.
-- 브랜드·상품별 리뷰 여론을 점수화하고, 내가 평소 입는 사이즈와 구매 이력을 기준으로 사이즈를 추천합니다.
+## 🚀 실행 방법
 
-## 2. 주요 기능
-
-### 개발 목표
-
-- 아우터를 온라인에서 살 때 "내 사이즈가 맞을까?"라는 불확실성을 줄인다.
-- 상품 페이지를 벗어나지 않고 그 자리에서 사이즈 판단 근거를 확인하게 한다.
-
-### 개발 내용
-
-| 기능 | 설명 |
-|------|------|
-| 사이즈 추천 | 리뷰 여론을 −2(작아요) ~ +2(커요) 점수로 계산하고 평소 입는 사이즈·구매 이력 기준으로 추천 |
-| 실측표 비교 | 상품 페이지의 실측 사이즈표를 읽어 cm 단위로 비교 근거 제시 |
-| 번호 사이즈 매핑 | `1`~`4` 같은 번호 사이즈는 상품별 실측표 기반 매핑을 우선하고, 구분이 안 되면 기존 매핑을 쓰되 근사값임을 표시 |
-| 실제 판매 사이즈 우선 | `F`/`FREE`는 원문 그대로 표시. 계산된 사이즈가 판매 목록에 없으면 다른 사이즈로 대체하지 않고 경고와 판매 사이즈 목록 표시 |
-| 기준 즉시 전환 | "평소 입는 사이즈" 드롭다운을 바꾸면 바로 다시 계산 |
-| 최근 본 상품 | 확장 아이콘 팝업에서 최근 본 상품 목록 확인 |
-
-### 화면
-
-화면설계서 기준 실제 Chrome 캡처입니다. (무신사 상품 페이지의 구매하기 버튼 아래에 위젯이 삽입됩니다.)
-
-**위젯 기본 화면** — 리뷰가 부족한 상품은 브랜드·카테고리 경향으로 예측하고, 자세히 보기에서 근거와 실측표를 확인합니다.
-
-![위젯 기본 화면](docs/images/screen-01-default.png)
-
-**실제 후기 기반 화면** — 후기가 충분한 상품은 실제 후기 점수를 반영합니다.
-
-![실제 후기 기반 화면](docs/images/screen-02-reviews.png)
-
-**핏·비교 기준 변경** — 핏, 평소 입는 사이즈, 구매 이력 기준을 바꾸면 즉시 다시 계산하고, 판매하지 않는 사이즈는 대체하지 않고 경고합니다.
-
-![핏·비교 기준 변경](docs/images/screen-03-fit-compare.png)
-
-**실제 판매 사이즈 표시** — `FREE`·`ONE SIZE`는 M/L로 바꾸지 않고 실제 판매 라벨로 보여줍니다.
-
-![실제 판매 사이즈 표시](docs/images/screen-04-free-size.png)
-
-## 3. 개발환경
-
-| 구분 | 내용 |
-|------|------|
-| 플랫폼 | Chrome 확장 프로그램 (Manifest V3) |
-| 사용 언어 | JavaScript, HTML, CSS |
-| 사용 라이브러리 | 없음 (순수 JavaScript, Shadow DOM 위젯) |
-| 데이터 | `model/model.json`(브랜드 사이즈 모델), `model/product_lookup.json`(상품 조회표) |
-| 저장소 | `chrome.storage` (최근 본 상품, 평소 입는 사이즈 등) |
-| 테스트 | Node.js 스모크 테스트 |
-
-## 4. 유스케이스
-
-```mermaid
-flowchart LR
-    U([사용자]) --> A[무신사 아우터 상품 페이지 접속]
-    A --> B[사이즈 추천 확인]
-    A --> C[실측표 비교 확인]
-    B --> E[평소 입는 사이즈 변경]
-    U --> F[확장 아이콘 클릭]
-    F --> G[최근 본 상품 목록 확인]
+### 1️⃣ 저장소 클론
+```bash
+git clone https://github.com/dudqls4796/Fit-You-widget.git
 ```
 
-### 추천 흐름
+### 2️⃣ 확장 프로그램 페이지 열기
+Chrome 주소창에 입력합니다.
+```
+chrome://extensions
+```
 
-![사이즈 추천 플로우차트](docs/images/flowchart.png)
+### 3️⃣ 개발자 모드 켜기
+우측 상단 **개발자 모드**를 켭니다.
 
-## 5. 서비스 아키텍처
+### 4️⃣ 확장 프로그램 로드
+**압축해제된 확장 프로그램을 로드합니다**를 눌러 클론한 `Fit-You-widget` 폴더를 선택합니다.
 
-![시스템 아키텍처](docs/images/architecture.png)
+### 5️⃣ 무신사 상품 페이지 접속
+```
+https://www.musinsa.com/products/<상품번호>
+```
+아우터 상품 페이지의 구매하기 버튼 아래에 위젯이 나타납니다.
 
-### 확장 프로그램 구조
+## 📂 프로젝트 구조
+```bash
+📦 Fit-You-widget
+ ┣ 📂 assets
+ ┃ ┗ 📜 size-guide-generic.svg   # 사이즈 측정 안내 그림
+ ┣ 📂 docs/images                # README 이미지 (화면·아키텍처·팀)
+ ┣ 📂 icons                      # 확장 아이콘 (16·32·48·128)
+ ┣ 📂 model
+ ┃ ┣ 📜 model.json               # 브랜드 사이즈 모델
+ ┃ ┗ 📜 product_lookup.json      # 상품 조회표
+ ┣ 📜 manifest.json              # 권한·콘텐츠 스크립트 등록
+ ┣ 📜 content.js                 # 상품 페이지에 주입: 위젯 삽입·사이즈 계산·렌더링
+ ┣ 📜 background.js              # 서비스 워커: 모델 로드·무신사 API 요청 중계
+ ┣ 📜 outfit-recommendations.js  # 코디·비슷한 상품 추천
+ ┣ 📜 widget.html.js             # 위젯 마크업
+ ┣ 📜 style.css                  # 위젯 스타일
+ ┣ 📜 popup.html / popup.js / popup.css  # 최근 본 상품 팝업
+ ┗ 📜 README.md
+```
 
+### 데이터 흐름
 ```mermaid
 flowchart LR
     P[무신사 상품 페이지] --> CS[content.js<br/>위젯 삽입 · 사이즈 계산 · 렌더링]
@@ -97,33 +79,54 @@ flowchart LR
     CS --> ST[(chrome.storage)]
     PU[popup.html / popup.js] --> ST
 ```
+1. 상품 페이지에 접속하면 `content.js`가 상품 정보와 실측 사이즈표를 읽습니다.
+2. `background.js`가 브랜드 사이즈 모델·상품 조회표를 불러오고 무신사 API(리뷰 등) 요청을 중계합니다.
+3. `content.js`가 리뷰 점수·실측표·평소 사이즈를 합쳐 추천 사이즈를 계산하고 위젯에 표시합니다.
 
-### 파일 구성
+![시스템 아키텍처](docs/images/architecture.png)
 
-| 파일 | 역할 |
-|------|------|
-| `manifest.json` | 확장 프로그램 설정 (권한, 콘텐츠 스크립트 등록) |
-| `content.js` | 상품 페이지에 주입되어 위젯 삽입·사이즈 계산·렌더링 |
-| `background.js` | 서비스 워커. 모델 데이터 로드와 무신사 API 요청 중계 |
-| `widget.html.js` / `style.css` | 위젯 마크업 / 스타일 |
-| `popup.html` / `popup.js` / `popup.css` | 최근 본 상품 팝업 |
-| `tests/` | 스모크 테스트 |
+![사이즈 추천 플로우차트](docs/images/flowchart.png)
 
-## 설치 방법 (개발자 모드)
+## 📌 주요 라이브러리
+- 없음 (순수 JavaScript)
+- Chrome Extension API: `chrome.storage`, `chrome.runtime` 메시지
 
-1. 이 저장소를 내려받습니다.
-2. Chrome에서 `chrome://extensions`를 엽니다.
-3. 우측 상단 **개발자 모드**를 켭니다.
-4. **압축해제된 확장 프로그램을 로드합니다**를 눌러 이 폴더를 선택합니다.
-5. 무신사 아우터 상품 페이지(`https://www.musinsa.com/products/...`)에 접속하면 위젯이 나타납니다.
+## ✨ 주요 기능
+- 리뷰 여론 점수(−2 ~ +2) + 평소 입는 사이즈·구매 이력 기준 사이즈 추천
+- 상품 실측 사이즈표를 읽어 cm 단위 비교 근거 제시
+- 번호 사이즈(`1`~`4`)는 상품별 실측표 기반 매핑 우선, 구분이 안 되면 기존 매핑 + 근사값 표시
+- `F`/`FREE`·`ONE SIZE`는 M/L로 바꾸지 않고 실제 판매 라벨 그대로 표시
+- 계산된 사이즈가 판매 목록에 없으면 다른 사이즈로 대체하지 않고 경고와 판매 사이즈 목록 표시
+- "평소 입는 사이즈"·핏·비교 기준 변경 시 즉시 재계산
+- 확장 아이콘 팝업에서 최근 본 상품 목록 확인
 
-## 테스트
+## 📸 실행 화면
+**위젯 기본 화면** (리뷰가 부족한 상품은 브랜드·카테고리 경향으로 예측)
 
-```
-node tests/red-team.smoke.test.js
-```
+![위젯 기본 화면](docs/images/screen-01-default.png)
 
-## 유의사항
+**실제 후기 기반 화면** (후기가 충분한 상품은 실제 후기 점수 반영)
 
+![실제 후기 기반 화면](docs/images/screen-02-reviews.png)
+
+**핏·비교 기준 변경** (판매하지 않는 사이즈는 대체하지 않고 경고)
+
+![핏·비교 기준 변경](docs/images/screen-03-fit-compare.png)
+
+**실제 판매 사이즈 표시** (`FREE`·`ONE SIZE` 원문 표시)
+
+![실제 판매 사이즈 표시](docs/images/screen-04-free-size.png)
+
+## 👩‍💻 개발자
+| 이름 | 역할 |
+|---|---|
+| 이영빈 (팀장) | 프로젝트 총괄, 기획·백엔드 |
+| 임정현 | 데이터 수집, Selenium 크롤링 |
+| 윤영남 | 데이터 전처리, 분석 |
+| 홍지민 | 프론트엔드, UI |
+| 최아영 | 프론트엔드, 기획 |
+| 김현수 | UI, 테스트 |
+
+## ⚠️ 유의사항
 - 무신사 공식 서비스가 아니며, 추천 결과는 참고용입니다.
 - 무신사 페이지 구조가 바뀌면 동작이 달라질 수 있습니다.
